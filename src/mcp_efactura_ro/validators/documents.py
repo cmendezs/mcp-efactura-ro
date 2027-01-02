@@ -6,7 +6,12 @@ from lxml import etree
 from mcp_einvoicing_core.rules_loader import RuleSetRun, run_rule_set
 from pydantic import BaseModel
 
-from mcp_efactura_ro.constants import CIUS_RO_PROFILE, RULES_DIR_ENV, RULES_VERSION
+from mcp_efactura_ro.constants import (
+    CIUS_RO_PROFILE,
+    RULES_DIR_ENV,
+    RULES_VERSION,
+    UBL_DIR_ENV,
+)
 from mcp_efactura_ro.standards.ubl import ROUBLParser
 from mcp_efactura_ro.validators import rules
 from mcp_efactura_ro.validators.advice import Advice, run_advice
@@ -14,7 +19,7 @@ from mcp_efactura_ro.validators.xml_input import read_invoice_root, sha256
 
 
 class InvoiceValidation(BaseModel):
-    """``valid`` is true only when the CIUS-RO rules ran and nothing failed."""
+    """``valid`` is true only when the CIUS-RO rules and the UBL 2.1 schema both ran and passed."""
 
     valid: bool | None
     status: str
@@ -34,7 +39,7 @@ def validate_invoice(data: bytes) -> InvoiceValidation:
     checks = [cius, ubl]
     if any(c.passed is False for c in checks):
         valid: bool | None = False
-    elif cius.passed is None:
+    elif cius.passed is None or ubl.passed is None:
         valid = None
     else:
         valid = True
@@ -46,6 +51,12 @@ def validate_invoice(data: bytes) -> InvoiceValidation:
         )
     elif cius.version != RULES_VERSION:
         warnings.append(f"Rules {cius.version} ran; this package was tested with {RULES_VERSION}.")
+
+    if ubl.passed is None:
+        warnings.append(
+            f"The UBL 2.1 schema check did not run: set {UBL_DIR_ENV} to a folder holding the "
+            "OASIS UBL 2.1 schemas (common/ and maindoc/)."
+        )
 
     advice: list[Advice] = []
     try:

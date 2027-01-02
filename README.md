@@ -35,7 +35,7 @@ uv sync --all-extras
 | Variable | Adds | Folder content |
 |---|---|---|
 | `RO_CIUS_RULES_DIR` | The ANAF CIUS-RO rules. Without them no invoice is ever reported valid | `EN16931-CIUS_RO-UBL-validation.xslt` and `release.json` |
-| `UBL_21_XSD_DIR` | UBL 2.1 schema check | `common/` and `maindoc/` of the OASIS UBL 2.1 schemas |
+| `UBL_21_XSD_DIR` | The UBL 2.1 schema check. Without it no invoice is ever reported valid | `common/` and `maindoc/` of the OASIS UBL 2.1 schemas |
 
 This package does not ship the ANAF rules, because not all of their files carry a licence that
 allows it. Download the validation artefacts (version 1.0.9) from ANAF, unzip them, and compile
@@ -44,6 +44,10 @@ the main Schematron file once (about one minute):
 ```bash
 uvx --from "mcp-einvoicing-core[xslt2]" mcp-einvoicing-compile-rules ro16931-ubl-1.0.9/EN16931-CIUS_RO-UBL-validation.sch --out /path/to/ro-cius/1.0.9 --version 1.0.9
 ```
+
+**Both variables are needed for a `valid` result.** The UBL 2.1 schemas are the `xsd/` folder of
+the [OASIS UBL 2.1 distribution](http://docs.oasis-open.org/ubl/os-UBL-2.1/); this repository
+also holds a copy in `specs/ubl-2.1/`. They are not part of the installed package.
 
 Use the file at the top of the archive. The `preprocessed/` folder holds older versions.
 Compiling runs the expressions in the source file, so compile only files you trust.
@@ -130,7 +134,7 @@ send the document to ANAF.
 - `ro__build_invoice`: builds an invoice (380, 384, 389 or 751) and validates it
 - `ro__build_credit_note`: builds a credit note (381) and validates it
 - `ro__parse_invoice`: reads a UBL invoice or credit note into structured data
-- `ro__validate_invoice`: CIUS-RO rules and, optionally, the UBL 2.1 schema
+- `ro__validate_invoice`: CIUS-RO rules and the UBL 2.1 schema
 - `ro__validate_tax_id`: format of a CUI or CNP (no check digit)
 - `ro__list_county_codes`: county codes and Bucharest sector codes
 - `ro__read_download_package`: opens the ZIP of the RO e-Factura download service
@@ -147,8 +151,13 @@ register or submit an invoice. Limit: 5 MB.
 
 Parameters are listed in [`docs/TOOLS.md`](docs/TOOLS.md).
 
-`ready_to_upload` is true only when the CIUS-RO rules ran and passed, and the schema check did
-not fail. When the rules cannot run, the status is `unavailable`, never a pass.
+`ready_to_upload` is true only when the CIUS-RO rules and the UBL 2.1 schema check both ran and
+passed. A failed check gives `invalid`. When nothing fails but one of the two did not run, the
+status is `unavailable`, never a pass.
+
+**Intra-community supplies (tax category `K`)** need `delivery_date` and `delivery.address` with
+`country_code` (`BR-IC-11`, `BR-IC-12`). CIUS-RO also asks for the street, city and county or
+region of that address, also outside Romania.
 
 **Amounts have at most two decimals.** An amount with more is refused, because it would be
 rounded. Unit prices, quantities and percentages are written in full.
@@ -164,12 +173,14 @@ an earlier rate.
 
 - No upload, status or download calls; no OAuth2.
 - UBL only, no CII.
-- The delivery address and item attributes are not mapped: they are neither written nor read.
+- Item attributes and the payee are not mapped: they are neither written nor read.
+- A line allowance or charge with a negative amount cannot be built or read, although the rules
+  accept it.
 - CUI numbers are checked for format only.
 
 ## Architecture
 
-`ROInvoice` and `ROParty` subclass `EN16931ExtendedInvoice` and `EN16931Party` from
+`ROInvoice` and `ROParty` subclass `EN16931PintInvoice` and `EN16931ExtendedParty` from
 `mcp-einvoicing-core`, which also provides the UBL serializer and parser, the rules loader and
 safe ZIP reading. This package adds the party identifiers, the CIUS-RO input checks and the ANAF
 service calls.

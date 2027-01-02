@@ -23,7 +23,10 @@ Fields follow EN 16931. For a Romanian address region is the county (RO-AB to RO
 ro__list_county_codes); in Bucharest (RO-B) the city is SECTOR1 to SECTOR6. A buyer needs
 a vat_id or a legal_registration_id. All totals are inputs and are checked by the rules,
 not calculated. Amounts have at most two decimals. Unknown field names are refused.
-This tool sends nothing.
+An intra-community supply (tax category K) needs delivery_date and delivery.address with the
+country_code (BR-IC-11, BR-IC-12); CIUS-RO also asks there for the street, city and county
+or region. ready_to_upload needs RO_CIUS_RULES_DIR and UBL_21_XSD_DIR. This tool sends
+nothing.
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -76,9 +79,10 @@ sent, and the signature is not verified.
 Validate a UBL Invoice or CreditNote against CIUS-RO, on this machine.
 
 Runs the ANAF CIUS-RO rules (which include the EN 16931 rules) from the folder named by
-RO_CIUS_RULES_DIR, and the UBL 2.1 schema when UBL_21_XSD_DIR is set. Without the rules
-status is "unavailable" and valid is never true. Nothing leaves the machine; use
-ro__validate_remote to ask ANAF's own validator.
+RO_CIUS_RULES_DIR, and the UBL 2.1 schema from the folder named by UBL_21_XSD_DIR. A failed
+check gives "invalid". When nothing fails but one of the two did not run, status is
+"unavailable" and valid is never true. Nothing leaves the machine; use ro__validate_remote
+to ask ANAF's own validator.
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|

@@ -43,6 +43,7 @@ class ROUBLParser(EN16931ExtendedUBLParser):
     """Reads a UBL Invoice or CreditNote, including the party identifiers above."""
 
     _invoice_model = ROInvoice
+    _read_pint_details = True
 
     def parse(self, xml_bytes: bytes) -> ROInvoice:
         root = safe_fromstring(xml_bytes)

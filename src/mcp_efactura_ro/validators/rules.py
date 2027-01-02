@@ -2,7 +2,7 @@
 
 ANAF's CIUS-RO rules may not all be redistributed, so the package ships none. The operator
 compiles them into a folder named by ``RO_CIUS_RULES_DIR``. The UBL 2.1 schemas are read from
-``UBL_21_XSD_DIR`` when it is set.
+``UBL_21_XSD_DIR``. No document is reported valid unless both ran.
 """
 
 from __future__ import annotations

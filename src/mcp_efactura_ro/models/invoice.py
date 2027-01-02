@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from mcp_einvoicing_core.en16931 import EN16931ExtendedInvoice, EN16931Party
+from mcp_einvoicing_core.en16931 import EN16931ExtendedParty, EN16931PintInvoice
 from mcp_einvoicing_core.input_check import find_unknown_fields
 from pydantic import Field, model_validator
 
 from mcp_efactura_ro.constants import CIUS_RO_PROFILE
 
 
-class ROParty(EN16931Party):
+class ROParty(EN16931ExtendedParty):
     """Trading party. The county goes in ``address.region`` as an ISO 3166-2:RO code."""
 
     vat_id: str | None = Field(
@@ -32,7 +32,7 @@ class ROParty(EN16931Party):
     )
 
 
-class ROInvoice(EN16931ExtendedInvoice):
+class ROInvoice(EN16931PintInvoice):
     """CIUS-RO invoice (380, 384, 389, 751) or credit note (381)."""
 
     profile: str = Field(CIUS_RO_PROFILE, description="BT-24, fixed to CIUS-RO 1.0.1")

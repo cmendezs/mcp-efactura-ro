@@ -26,11 +26,12 @@ _UNROUNDED = {
     "rate",
     "tax_rate",
     "percentage",
+    "exchange_rate",
 }
 
 
 class BuiltInvoice(BaseModel):
-    """Finished XML. ``ready_to_upload`` is true only when the CIUS-RO rules ran and passed."""
+    """Finished XML. ``ready_to_upload`` is true only when the rules and the UBL schema passed."""
 
     xml: str
     file_name: str
@@ -94,7 +95,10 @@ def ro__build_invoice(invoice: ROInvoiceInput) -> BuiltInvoice:
     ro__list_county_codes); in Bucharest (RO-B) the city is SECTOR1 to SECTOR6. A buyer needs
     a vat_id or a legal_registration_id. All totals are inputs and are checked by the rules,
     not calculated. Amounts have at most two decimals. Unknown field names are refused.
-    This tool sends nothing.
+    An intra-community supply (tax category K) needs delivery_date and delivery.address with the
+    country_code (BR-IC-11, BR-IC-12); CIUS-RO also asks there for the street, city and county
+    or region. ready_to_upload needs RO_CIUS_RULES_DIR and UBL_21_XSD_DIR. This tool sends
+    nothing.
     """
     return _build(invoice, INVOICE_TYPE_CODES)
 

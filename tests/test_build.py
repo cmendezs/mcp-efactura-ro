@@ -161,6 +161,84 @@ def test_without_rules_the_result_is_unavailable() -> None:
     assert "RO_CIUS_RULES_DIR" in (built.validation.warning or "")
 
 
+@pytest.mark.usefixtures("rules")
+@pytest.mark.parametrize("folder", [None, "/nonexistent-folder", ""])
+def test_without_the_schema_nothing_is_reported_valid(
+    monkeypatch: pytest.MonkeyPatch, folder: str | None
+) -> None:
+    good = build().xml
+    bad = good.replace("<cbc:IssueDate>", "<cbc:Bogus>x</cbc:Bogus><cbc:IssueDate>")
+    if folder is None:
+        monkeypatch.delenv("UBL_21_XSD_DIR")
+    else:
+        monkeypatch.setenv("UBL_21_XSD_DIR", folder)
+    for xml in (good, bad):
+        result = ro__validate_invoice(xml)
+        assert (result.valid, result.status) == (None, "unavailable")
+        assert "UBL_21_XSD_DIR" in (result.warning or "")
+    assert not build().ready_to_upload
+
+
+@pytest.mark.usefixtures("rules")
+def test_rule_failure_wins_over_missing_schema(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("UBL_21_XSD_DIR")
+    assert build(invoice_number="ABC").validation.status == "invalid"
+
+
+GERMAN_ADDRESS = ADDRESS | {"city": "Berlin", "region": "DE-BE", "country_code": "DE"}
+DELIVERY = {"address": GERMAN_ADDRESS}
+
+
+def intra_community() -> dict[str, Any]:
+    lines = [line | {"tax_category": "K", "tax_rate": "0"} for line in payload()["line_items"]]
+    return {
+        "buyer": {"name": "Kunde GmbH", "address": GERMAN_ADDRESS, "vat_id": "DE123456789"},
+        "delivery_date": "2026-03-04",
+        "line_items": lines,
+        "tax_lines": [
+            {
+                "category": "K",
+                "rate": "0",
+                "taxable_amount": "150",
+                "tax_amount": "0",
+                "exemption_reason_code": "VATEX-EU-IC",
+            }
+        ],
+        "tax_total": "0.00",
+        "tax_inclusive_amount": "150.00",
+        "amount_due": "150.00",
+    }
+
+
+@pytest.mark.usefixtures("rules")
+def test_intra_community_invoice() -> None:
+    built = build(**intra_community(), delivery=DELIVERY)
+    assert_passes(built)
+    parsed = ro__parse_invoice(built.xml).invoice
+    assert parsed.delivery is not None and parsed.delivery.address is not None
+    assert parsed.delivery.address.country_code == "DE"
+    assert ro__build_invoice(ROInvoiceInput.model_validate(parsed.model_dump())).xml == built.xml
+
+
+@pytest.mark.usefixtures("rules")
+def test_intra_community_credit_note() -> None:
+    built = credit_note(**intra_community(), delivery=DELIVERY)
+    assert_passes(built)
+    parsed = ro__parse_invoice(built.xml).invoice
+    again = ro__build_credit_note(ROCreditNoteInput.model_validate(parsed.model_dump()))
+    assert again.xml == built.xml
+
+
+@pytest.mark.usefixtures("rules")
+def test_intra_community_supply_needs_the_delivery_country() -> None:
+    assert "BR-IC-12" in errors(build(**intra_community()))
+
+
+def test_unknown_delivery_field_is_refused() -> None:
+    with pytest.raises(PydanticValidationError, match="delivery"):
+        build(delivery={"adress": GERMAN_ADDRESS})
+
+
 @pytest.mark.parametrize("folder", ["/nonexistent-folder", ""])
 def test_missing_rules_folder_is_never_a_pass(monkeypatch: pytest.MonkeyPatch, folder: str) -> None:
     monkeypatch.setenv("RO_CIUS_RULES_DIR", folder)

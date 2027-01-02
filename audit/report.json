@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-31T13:17:33.893406+00:00",
+  "generated_at": "2027-01-02T12:08:59.422943+00:00",
   "pkg_name": "mcp-efactura-ro",
-  "pkg_version": "0.1.0",
-  "core_version": "1.43.1",
+  "pkg_version": "0.1.1",
+  "core_version": "1.46.1",
   "core_version_compatible": true,
   "exit_code": 1,
   "total_blocking": 0,
-  "total_warnings": 156,
+  "total_warnings": 166,
   "checks": [
     {
       "check_id": "CHECK_0",
@@ -47,7 +47,7 @@
       "skipped": false,
       "skip_reason": "",
       "blocking_count": 0,
-      "warning_count": 156,
+      "warning_count": 166,
       "findings": [
         {
           "check_id": "CHECK_1",
@@ -438,6 +438,13 @@
           "check_id": "CHECK_1",
           "tag": "[MISSING]",
           "severity": "WARNING",
+          "symbol": "mcp_einvoicing_core.en16931.Any",
+          "message": "Core symbol 'Any' is neither imported by mcp-efactura-ro nor marked as an intentional override. Add to _INTENTIONAL_OVERRIDES if this is deliberate."
+        },
+        {
+          "check_id": "CHECK_1",
+          "tag": "[MISSING]",
+          "severity": "WARNING",
           "symbol": "mcp_einvoicing_core.en16931.BaseModel",
           "message": "Core symbol 'BaseModel' is neither imported by mcp-efactura-ro nor marked as an intentional override. Add to _INTENTIONAL_OVERRIDES if this is deliberate."
         },
@@ -471,10 +478,31 @@
         },
         {
           "check_id": "CHECK_1",
-          "tag": "[OK]",
-          "severity": "OK",
+          "tag": "[MISSING]",
+          "severity": "WARNING",
+          "symbol": "mcp_einvoicing_core.en16931.EN16931Delivery",
+          "message": "Core symbol 'EN16931Delivery' is neither imported by mcp-efactura-ro nor marked as an intentional override. Add to _INTENTIONAL_OVERRIDES if this is deliberate."
+        },
+        {
+          "check_id": "CHECK_1",
+          "tag": "[MISSING]",
+          "severity": "WARNING",
+          "symbol": "mcp_einvoicing_core.en16931.EN16931DeliveryAddress",
+          "message": "Core symbol 'EN16931DeliveryAddress' is neither imported by mcp-efactura-ro nor marked as an intentional override. Add to _INTENTIONAL_OVERRIDES if this is deliberate."
+        },
+        {
+          "check_id": "CHECK_1",
+          "tag": "[MISSING]",
+          "severity": "WARNING",
+          "symbol": "mcp_einvoicing_core.en16931.EN16931ExtendedAddress",
+          "message": "Core symbol 'EN16931ExtendedAddress' is neither imported by mcp-efactura-ro nor marked as an intentional override. Add to _INTENTIONAL_OVERRIDES if this is deliberate."
+        },
+        {
+          "check_id": "CHECK_1",
+          "tag": "[MISSING]",
+          "severity": "WARNING",
           "symbol": "mcp_einvoicing_core.en16931.EN16931ExtendedInvoice",
-          "message": "Imported and used."
+          "message": "Core symbol 'EN16931ExtendedInvoice' is neither imported by mcp-efactura-ro nor marked as an intentional override. Add to _INTENTIONAL_OVERRIDES if this is deliberate."
         },
         {
           "check_id": "CHECK_1",
@@ -482,6 +510,13 @@
           "severity": "WARNING",
           "symbol": "mcp_einvoicing_core.en16931.EN16931ExtendedLineItem",
           "message": "Core symbol 'EN16931ExtendedLineItem' is neither imported by mcp-efactura-ro nor marked as an intentional override. Add to _INTENTIONAL_OVERRIDES if this is deliberate."
+        },
+        {
+          "check_id": "CHECK_1",
+          "tag": "[OK]",
+          "severity": "OK",
+          "symbol": "mcp_einvoicing_core.en16931.EN16931ExtendedParty",
+          "message": "Imported and used."
         },
         {
           "check_id": "CHECK_1",
@@ -515,8 +550,43 @@
           "check_id": "CHECK_1",
           "tag": "[MISSING]",
           "severity": "WARNING",
+          "symbol": "mcp_einvoicing_core.en16931.EN16931PartyIdentifier",
+          "message": "Core symbol 'EN16931PartyIdentifier' is neither imported by mcp-efactura-ro nor marked as an intentional override. Add to _INTENTIONAL_OVERRIDES if this is deliberate."
+        },
+        {
+          "check_id": "CHECK_1",
+          "tag": "[MISSING]",
+          "severity": "WARNING",
           "symbol": "mcp_einvoicing_core.en16931.EN16931PaymentMeans",
           "message": "Core symbol 'EN16931PaymentMeans' is neither imported by mcp-efactura-ro nor marked as an intentional override. Add to _INTENTIONAL_OVERRIDES if this is deliberate."
+        },
+        {
+          "check_id": "CHECK_1",
+          "tag": "[MISSING]",
+          "severity": "WARNING",
+          "symbol": "mcp_einvoicing_core.en16931.EN16931PintAllowanceCharge",
+          "message": "Core symbol 'EN16931PintAllowanceCharge' is neither imported by mcp-efactura-ro nor marked as an intentional override. Add to _INTENTIONAL_OVERRIDES if this is deliberate."
+        },
+        {
+          "check_id": "CHECK_1",
+          "tag": "[MISSING]",
+          "severity": "WARNING",
+          "symbol": "mcp_einvoicing_core.en16931.EN16931PintAttachment",
+          "message": "Core symbol 'EN16931PintAttachment' is neither imported by mcp-efactura-ro nor marked as an intentional override. Add to _INTENTIONAL_OVERRIDES if this is deliberate."
+        },
+        {
+          "check_id": "CHECK_1",
+          "tag": "[OK]",
+          "severity": "OK",
+          "symbol": "mcp_einvoicing_core.en16931.EN16931PintInvoice",
+          "message": "Imported and used."
+        },
+        {
+          "check_id": "CHECK_1",
+          "tag": "[MISSING]",
+          "severity": "WARNING",
+          "symbol": "mcp_einvoicing_core.en16931.EN16931PintLineItem",
+          "message": "Core symbol 'EN16931PintLineItem' is neither imported by mcp-efactura-ro nor marked as an intentional override. Add to _INTENTIONAL_OVERRIDES if this is deliberate."
         },
         {
           "check_id": "CHECK_1",
@@ -894,7 +964,7 @@
           "tag": "[OUT_OF_SCOPE]",
           "severity": "OK",
           "symbol": "mcp_einvoicing_core.pdf",
-          "message": "Module declared out of scope for mcp-efactura-ro: PDF/A-3 embedding is not planned for the first release (1 unused symbol(s) not reported individually)."
+          "message": "Module declared out of scope for mcp-efactura-ro: PDF/A-3 embedding is not planned for the first release (2 unused symbol(s) not reported individually)."
         },
         {
           "check_id": "CHECK_1",
@@ -1047,6 +1117,13 @@
           "check_id": "CHECK_1",
           "tag": "[MISSING]",
           "severity": "WARNING",
+          "symbol": "mcp_einvoicing_core.schematron.Iterable",
+          "message": "Core symbol 'Iterable' is neither imported by mcp-efactura-ro nor marked as an intentional override. Add to _INTENTIONAL_OVERRIDES if this is deliberate."
+        },
+        {
+          "check_id": "CHECK_1",
+          "tag": "[MISSING]",
+          "severity": "WARNING",
           "symbol": "mcp_einvoicing_core.schematron.Path",
           "message": "Core symbol 'Path' is neither imported by mcp-efactura-ro nor marked as an intentional override. Add to _INTENTIONAL_OVERRIDES if this is deliberate."
         },
@@ -1119,13 +1196,6 @@
           "severity": "WARNING",
           "symbol": "mcp_einvoicing_core.schematron.load_schematron_validator",
           "message": "Core symbol 'load_schematron_validator' is neither imported by mcp-efactura-ro nor marked as an intentional override. Add to _INTENTIONAL_OVERRIDES if this is deliberate."
-        },
-        {
-          "check_id": "CHECK_1",
-          "tag": "[OK]",
-          "severity": "OK",
-          "symbol": "mcp_einvoicing_core.schematron.safe_fromstring",
-          "message": "Imported and used."
         },
         {
           "check_id": "CHECK_1",
@@ -1283,7 +1353,7 @@
           "tag": "[OK]",
           "severity": "OK",
           "symbol": "mcp-einvoicing-core",
-          "message": "Installed: 1.43.1 | Declared range: [xslt2]>=1.43.1,<2.0.0 | Compatible: True"
+          "message": "Installed: 1.46.1 | Declared range: [xslt2]>=1.46.1,<2.0.0 | Compatible: True"
         }
       ]
     },
@@ -1309,11 +1379,19 @@
       "check_id": "CHECK_PUBLIC_HYGIENE",
       "name": "No internal (private-repo) references",
       "passed": true,
-      "skipped": true,
-      "skip_reason": "could not list git-tracked files under /private/tmp/claude-501/s/787205384230/scratchpad/ro-ci: Command '['git', '-C', '/private/tmp/claude-501/s/787205384230/scratchpad/ro-ci', 'ls-files']' returned non-zero exit status 128.",
+      "skipped": false,
+      "skip_reason": "",
       "blocking_count": 0,
       "warning_count": 0,
-      "findings": []
+      "findings": [
+        {
+          "check_id": "CHECK_PUBLIC_HYGIENE",
+          "tag": "[OK]",
+          "severity": "OK",
+          "symbol": "(repo-wide)",
+          "message": "No references to the private orchestration repo found."
+        }
+      ]
     }
   ]
 }

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mcp-efactura-ro"
-version = "0.1.0"
+version = "0.1.1"
 description = "Romanian RO e-Factura (CIUS-RO): build, validate and read UBL invoices"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -18,7 +18,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
 ]
 dependencies = [
-    "mcp-einvoicing-core[xslt2]>=1.43.1,<2.0.0",
+    "mcp-einvoicing-core[xslt2]>=1.46.1,<2.0.0",
     # run_in_thread, needed to keep Saxon on the main thread
     "fastmcp>=3.3.0",
     "httpx>=0.27.0",

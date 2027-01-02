@@ -9,6 +9,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2027-01-02
+
+### Changed (breaking)
+
+- A document is reported `valid` (and a built one `ready_to_upload`) only when both the CIUS-RO
+  rules and the UBL 2.1 schema check ran and passed. Without `UBL_21_XSD_DIR` the status is now
+  `unavailable`, where it was `valid` before, although a malformed document could pass. Set
+  `UBL_21_XSD_DIR` to keep a `valid` result.
+- `ROInvoice` and `ROParty` are now based on `EN16931PintInvoice` and `EN16931ExtendedParty`.
+- Requires `mcp-einvoicing-core` 1.46.1 or later.
+
+### Fixed
+
+- Intra-community invoices and credit notes (tax category `K`) can be built: `delivery`, with
+  the deliver-to address, is now written and read (`BR-IC-12`).
+
+### Added
+
+- Other delivery details, line period and country of origin, preceding invoice UUID and status,
+  exchange rate, and further optional fields of the shared EN 16931 model are written and read.
+
 ## [0.1.0] - 2026-12-31
 
 ### Added
